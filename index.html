@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tamisha Presley, founder of Behind the Face AI: an interactive portfolio of a Chief of Staff and six specialist AI agents solving business problems.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Behind the Face AI Agent Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a cream "studio" hero, then a dark purple operations room where the agent network runs live, then roster, method, about, contact. */
+:root {
+  --purple: #443685;
+  --purple-deep: #2a2056;
+  --gold: #DC8832;
+  --gold-soft: #f3d9bb;
+  --cream: #F5F1E8;
+  --paper: #fffdf8;
+  --ink: #221d38;
+  --muted: #5d5776;
+  --line: #e2dccd;
+  --room: #1f1842;
+  --room-2: #2b2257;
+  --room-line: #43397a;
+  --room-ink: #f5f1e8;
+  --room-muted: #b9b2d6;
+  --ok: #3f8f6b;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cream: #1a1530; --paper: #231c40; --ink: #f2eee4; --muted: #b6afd0; --line: #3a3166;
+    --purple: #a99cf0; --gold: #ec9e4f; --gold-soft: #4a3420;
+    --room: #120e26; --room-2: #1d1740; --room-line: #3a3170;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --cream: #1a1530; --paper: #231c40; --ink: #f2eee4; --muted: #b6afd0; --line: #3a3166;
+  --purple: #a99cf0; --gold: #ec9e4f; --gold-soft: #4a3420;
+  --room: #120e26; --room-2: #1d1740; --room-line: #3a3170;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--cream); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+
+/* Top bar */
+.top { padding-block: 22px; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 34px; height: 34px; border-radius: 50%; background: var(--purple); display: grid; place-items: center; color: var(--cream); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.02em; position: relative; }
+.brand-mark::after { content: ""; position: absolute; right: -2px; top: -2px; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); border: 2px solid var(--cream); }
+.nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 0.95rem; font-weight: 500; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding-block: 40px 72px; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+.hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); font-weight: 800; margin-top: 14px; }
+.hero h1 em { font-style: normal; color: var(--purple); position: relative; white-space: nowrap; }
+.hero h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.04em; height: 0.16em; background: var(--gold); opacity: 0.55; border-radius: 4px; z-index: -1; }
+.hero .lede { margin-top: 22px; font-size: 1.15rem; color: var(--muted); max-width: 34em; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-family: var(--font-body); transition: transform .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--purple); color: #fff; }
+:root[data-theme="dark"] .btn-primary { color: var(--room); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-primary { color: var(--room); } }
+.btn-ghost { border-color: var(--purple); color: var(--purple); background: transparent; }
+
+.tam-card { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 28px; box-shadow: 0 20px 50px -30px rgba(68,54,133,.45); }
+.tam-card .label { font-size: 0.8rem; color: var(--muted); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.tam-card h2 { font-size: 1.5rem; margin-top: 6px; }
+.tam-steps { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
+.tam-steps li { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: start; }
+.tam-letter { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; background: var(--purple); color: var(--cream); }
+.tam-steps li:nth-child(2) .tam-letter { background: var(--gold); color: #2a1a08; }
+.tam-steps li:nth-child(3) .tam-letter { background: var(--ink); color: var(--cream); }
+.tam-steps strong { display: block; font-size: 1.05rem; }
+.tam-steps span { color: var(--muted); font-size: 0.95rem; }
+.motto { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line); font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
+.motto b { color: var(--gold); }
+
+/* Operations room */
+.room { background: var(--room); color: var(--room-ink); padding-block: 80px; }
+.room .eyebrow { color: var(--gold); }
+.room h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--room-ink); margin-top: 10px; }
+.room .intro { color: var(--room-muted); max-width: 44em; margin-top: 14px; font-size: 1.08rem; }
+.scenarios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 34px; }
+.scenario { text-align: left; background: var(--room-2); border: 1.5px solid var(--room-line); color: var(--room-ink); border-radius: var(--radius); padding: 16px; cursor: pointer; font-family: var(--font-body); display: grid; gap: 6px; transition: border-color .15s, background .15s; }
+.scenario:hover { border-color: var(--gold); }
+.scenario[aria-pressed="true"] { border-color: var(--gold); background: linear-gradient(180deg, rgba(220,136,50,.16), rgba(220,136,50,.04)); }
+.scenario .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.scenario .q { font-weight: 600; font-size: 1rem; line-height: 1.35; }
+
+.stage { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; margin-top: 24px; }
+.panel { background: var(--room-2); border: 1px solid var(--room-line); border-radius: 20px; padding: 22px; min-width: 0; }
+.brief { display: grid; gap: 6px; padding-bottom: 16px; border-bottom: 1px solid var(--room-line); }
+.brief .who { font-size: 0.85rem; color: var(--room-muted); }
+.brief .problem { font-size: 1.05rem; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+.controls .btn { padding: 10px 18px; font-size: 0.95rem; }
+.btn-gold { background: var(--gold); color: #2a1a08; }
+.btn-line { border-color: var(--room-line); color: var(--room-ink); background: transparent; }
+.phase-bar { display: flex; gap: 6px; margin-left: auto; }
+.phase { font-size: 0.75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--room-line); color: var(--room-muted); }
+.phase.on { background: var(--gold); border-color: var(--gold); color: #2a1a08; }
+
+.network { width: 100%; height: auto; display: block; max-width: 520px; margin: 0 auto; }
+.network .edge { stroke: var(--room-line); stroke-width: 2; fill: none; transition: stroke .3s; }
+.network .edge.on { stroke: var(--gold); stroke-dasharray: 6 6; animation: flow 0.9s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.network .node circle { fill: var(--room); stroke: var(--room-line); stroke-width: 2; transition: fill .3s, stroke .3s; }
+.network .node.on circle { stroke: var(--gold); fill: #3a2a3e; }
+.network .node.done circle { stroke: var(--gold); }
+.network .node text { fill: var(--room-ink); font-family: var(--font-body); font-size: 12px; font-weight: 600; text-anchor: middle; }
+.network .node .ico { font-size: 20px; }
+.network .node .sub { fill: var(--room-muted); font-size: 10px; font-weight: 500; }
+.network .chief circle { fill: var(--purple); stroke: var(--gold); stroke-width: 3; }
+:root[data-theme="dark"] .network .chief circle { fill: #443685; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .network .chief circle { fill: #443685; } }
+.network .chief text { fill: #fff; }
+.network .pulse { fill: none; stroke: var(--gold); stroke-width: 2; opacity: 0; }
+.network .chief.on .pulse { animation: pulse 1.6s ease-out infinite; }
+@keyframes pulse { 0% { r: 48; opacity: .8; } 100% { r: 72; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .network .edge.on, .network .chief.on .pulse { animation: none; } }
+
+.log { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; max-height: 430px; overflow-y: auto; padding-right: 4px; }
+.log li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; animation: rise .35s ease both; }
+@keyframes rise { from { opacity: .2; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .log li { animation: none; } }
+.log .av { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 1rem; background: var(--room); border: 1px solid var(--room-line); }
+.log .av.chief { background: var(--purple); border-color: var(--gold); }
+.log .who { font-size: 0.78rem; font-weight: 700; color: var(--gold); letter-spacing: .04em; }
+.log .who .ph { color: var(--room-muted); font-weight: 500; margin-left: 6px; }
+.log .msg { font-size: 0.95rem; color: var(--room-ink); }
+.log .out { margin-top: 6px; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.55; background: var(--room); border: 1px solid var(--room-line); border-radius: 10px; padding: 10px 12px; color: var(--room-muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.log .check { margin-top: 6px; display: inline-flex; gap: 6px; align-items: center; font-size: 0.8rem; font-weight: 600; color: #2a1a08; background: var(--gold-soft); padding: 4px 10px; border-radius: 999px; }
+:root[data-theme="dark"] .log .check { color: var(--room-ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .log .check { color: var(--room-ink); } }
+
+.result { margin-top: 24px; background: var(--cream); color: var(--ink); border-radius: 20px; padding: 26px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
+.result h3 { font-size: 1.5rem; }
+.result .rec { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.result .rec li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+.result .rec li::before { content: ""; width: 12px; height: 12px; margin-top: 7px; border-radius: 3px; background: var(--gold); }
+.ba { display: grid; gap: 12px; align-content: start; }
+.ba div { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--paper); }
+.ba .k { font-size: 0.75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ba .after .k { color: var(--gold); }
+.ba p { margin-top: 4px; font-size: 0.97rem; }
+.note { margin-top: 14px; font-size: 0.82rem; color: var(--room-muted); }
+
+/* Team */
+.section { padding-block: 84px; }
+.section h2 { font-size: clamp(2rem, 4vw, 2.9rem); margin-top: 10px; }
+.section .intro { color: var(--muted); max-width: 42em; margin-top: 14px; font-size: 1.08rem; }
+.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+.agent { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.agent.lead { grid-column: 1 / -1; grid-template-columns: auto 1fr 1fr; gap: 28px; align-items: start; background: var(--purple); border-color: var(--purple); color: #fff; }
+:root[data-theme="dark"] .agent.lead { background: #443685; border-color: #443685; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .agent.lead { background: #443685; border-color: #443685; } }
+.agent .head { display: flex; gap: 12px; align-items: center; }
+.agent .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 1.35rem; background: var(--cream); flex: none; }
+.agent.lead .ic { width: 64px; height: 64px; font-size: 1.9rem; background: var(--gold); }
+.agent h3 { font-size: 1.2rem; }
+.agent.lead h3 { font-size: 1.6rem; }
+.agent .role { font-size: 0.85rem; color: var(--muted); }
+.agent.lead .role, .agent.lead .k { color: #ddd6ff; }
+.agent .desc { font-size: 0.97rem; }
+.agent dl { margin: 0; display: grid; gap: 8px; font-size: 0.9rem; }
+.agent dt { font-size: 0.72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.agent.lead dt { color: var(--gold-soft); }
+:root[data-theme="dark"] .agent.lead dt { color: #f3d9bb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .agent.lead dt { color: #f3d9bb; } }
+.agent dd { margin: 0; }
+.agent .human { font-size: 0.85rem; padding: 8px 12px; border-radius: 10px; background: var(--cream); border-left: 3px solid var(--gold); }
+.lead ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 0.95rem; }
+
+/* Method */
+.method { background: var(--paper); border-block: 1px solid var(--line); }
+.method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+.layers { display: grid; gap: 12px; }
+.layer { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--cream); align-items: baseline; }
+.layer b { font-family: var(--font-display); font-size: 1.15rem; color: var(--purple); }
+.layer span { color: var(--muted); font-size: 0.96rem; }
+.principles { display: grid; gap: 18px; }
+.principle h3 { font-size: 1.2rem; }
+.principle p { color: var(--muted); margin-top: 4px; }
+.sub-h { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
+
+/* Proof */
+.proof-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; margin-top: 36px; }
+.proof { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.proof .k { font-size: 0.72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.proof h3 { font-size: 1.3rem; }
+.proof p:not(.k) { color: var(--muted); font-size: 0.98rem; }
+.lead-proof { border-top: 4px solid var(--gold); }
+@media (max-width: 900px) { .proof-grid { grid-template-columns: 1fr; } }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; margin-top: 10px; }
+.creds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+.cred { padding: 18px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); }
+.cred b { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+.cred span { font-size: 0.92rem; color: var(--muted); }
+.about-copy p + p { margin-top: 14px; }
+.about-copy p { color: var(--muted); font-size: 1.05rem; }
+.about-copy p strong { color: var(--ink); }
+
+/* Contact */
+.contact { background: var(--purple-deep); color: var(--room-ink); padding-block: 76px; }
+:root[data-theme="dark"] .contact { background: var(--room-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .contact { background: var(--room-2); } }
+.contact .wrap { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
+.contact h2 { font-size: clamp(2rem, 4vw, 2.9rem); color: var(--room-ink); }
+.contact p { color: var(--room-muted); margin-top: 14px; font-size: 1.08rem; }
+.contact-card { background: var(--room); border: 1px solid var(--room-line); border-radius: 18px; padding: 24px; display: grid; gap: 10px; }
+.contact-card .k { font-size: 0.75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--gold); }
+.contact-link { color: var(--gold); font-weight: 600; font-size: 1.1rem; text-decoration: none; }
+.contact-link:hover { text-decoration: underline; }
+.contact-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--room-ink); }
+footer { padding-block: 26px; font-size: 0.85rem; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .hero .wrap, .stage, .result, .method-grid, .about-grid, .contact .wrap { grid-template-columns: 1fr; }
+  .scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agent.lead { grid-template-columns: 1fr; gap: 16px; }
+  .phase-bar { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .scenarios, .team, .creds { grid-template-columns: 1fr; }
+  .layer { grid-template-columns: 1fr; gap: 4px; }
+  .nav { gap: 14px; }
+  .room, .section { padding-block: 60px; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">BTF</span>Behind the Face AI</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#demo">Live demo</a>
+      <a href="#team">The agent team</a>
+      <a href="#method">How I build</a>
+      <a href="#proof">Proof</a>
+      <a href="#about">About</a>
+      <a href="#contact">Work with me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Tamisha Presley · Founder, Behind the Face AI</p>
+        <h1>I don't just build AI agents. I solve <em>business problems</em> with AI.</h1>
+        <p class="lede">I am a Certified AI Consultant and Certified AI Agent Builder. I help entrepreneurs over 40 hand off the repetitive parts of running a business, so they can spend their time on the work only they can do. Below is my AI team: one Chief of Staff and six specialists. Pick a business problem. Watch them think it through, split the work, and hand back a plan for a person to approve.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#demo">Watch the agents work</a>
+          <a class="btn btn-ghost" href="#team">Meet the team</a>
+        </div>
+      </div>
+      <aside class="tam-card" aria-label="The TAM Method">
+        <p class="label">My framework</p>
+        <h2>The TAM Method™</h2>
+        <ol class="tam-steps">
+          <li><span class="tam-letter">T</span><div><strong>Think</strong><span>Find the real problem behind the request, before any tool is chosen.</span></div></li>
+          <li><span class="tam-letter">A</span><div><strong>Align</strong><span>Match the work to the right agents, people, and priorities.</span></div></li>
+          <li><span class="tam-letter">M</span><div><strong>Move</strong><span>Execute, review, and ship, with a human approving what matters.</span></div></li>
+        </ol>
+        <p class="motto">In business, <b>simplicity is the answer.</b></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="room" id="demo" aria-labelledby="demo-h">
+    <div class="wrap">
+      <p class="eyebrow">Live demo · The operations room</p>
+      <h2 id="demo-h">Choose a business problem. Watch the team solve it.</h2>
+      <p class="intro">Every scenario is a problem I see in small businesses. The Chief of Staff thinks first, aligns the right specialists, then moves. Nothing goes out the door until a person says yes.</p>
+
+      <div class="scenarios" role="group" aria-label="Business scenarios" id="scenarios"></div>
+
+      <div class="stage">
+        <div class="panel">
+          <div class="brief">
+            <span class="who" id="brief-who"></span>
+            <p class="problem" id="brief-problem"></p>
+          </div>
+          <div class="controls">
+            <button class="btn btn-gold" id="run" type="button">▶ Run the agents</button>
+            <button class="btn btn-line" id="skip" type="button">Show full result</button>
+            <div class="phase-bar" aria-label="Current phase">
+              <span class="phase" data-ph="Think">Think</span>
+              <span class="phase" data-ph="Align">Align</span>
+              <span class="phase" data-ph="Move">Move</span>
+            </div>
+          </div>
+          <ol class="log" id="log" aria-live="polite"></ol>
+        </div>
+        <div class="panel" style="display:grid;align-content:center">
+          <svg class="network" id="network" viewBox="0 0 420 420" role="img" aria-label="Agent network: the Chief of Staff at the center, connected to six specialist agents"></svg>
+        </div>
+      </div>
+
+      <div class="result" id="result" aria-live="polite"></div>
+      <p class="note">This is a guided simulation with sample businesses. The structure, the handoffs, and the review points mirror how I build agent systems for clients.</p>
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <p class="eyebrow">The agent team</p>
+      <h2 id="team-h">One coordinator. Six specialists. Clear lanes.</h2>
+      <p class="intro">Every agent has one job, clear inputs, a clear output, and a point where a person reviews the work. AI is support. It does not replace human judgment.</p>
+      <div class="team" id="team-grid"></div>
+    </div>
+  </section>
+
+  <section class="section method" id="method" aria-labelledby="method-h">
+    <div class="wrap">
+      <p class="eyebrow">How I build</p>
+      <h2 id="method-h">Agents that know your business, sound like you, and answer to you.</h2>
+      <div class="method-grid">
+        <div>
+          <p class="sub-h">Four layers behind every agent</p>
+          <div class="layers">
+            <div class="layer"><b>Context</b><span>Your business, offers, clients, and goals, written down once so every agent starts informed.</span></div>
+            <div class="layer"><b>Memory</b><span>Open loops, decisions, and audience insights that carry from one week to the next.</span></div>
+            <div class="layer"><b>Voice</b><span>How you actually speak and write, so drafts sound like you and not like a machine.</span></div>
+            <div class="layer"><b>Skills</b><span>Repeatable workflows each agent runs the same way every time, from triage to storyboards.</span></div>
+          </div>
+        </div>
+        <div class="principles">
+          <p class="sub-h">Principles I hold every build to</p>
+          <div class="principle"><h3>Start with the problem, not the tool</h3><p>I learn how the work flows today before I recommend a single agent. Many problems need one well-built workflow, not ten.</p></div>
+          <div class="principle"><h3>AI is not set it and forget it</h3><p>Anything I build, I test with dummy runs before it touches a real customer. Then I keep checking. Models change, and your context has to change with them. I call it a wellness check.</p></div>
+          <div class="principle"><h3>People approve what matters</h3><p>Agents draft, sort, and research. Anything that reaches a client, spends money, or makes a commitment goes to a person first.</p></div>
+          <div class="principle"><h3>Simple enough to keep using</h3><p>If your team cannot explain the system in one sentence, it will not last. I design for the people who use it on a busy Tuesday.</p></div>
+          <div class="principle"><h3>Private by design</h3><p>Sensitive data stays out of prompts, and each agent gets access to only the tools its job requires.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <p class="eyebrow">Proof of work</p>
+      <h2 id="proof-h">Words and systems that bring clients to the door.</h2>
+      <div class="proof-grid">
+        <article class="proof lead-proof">
+          <p class="k">Client story</p>
+          <h3>From a handful of clients to hundreds</h3>
+          <p>A graphic designer came to me with a beautiful product and a problem she could not write her way out of. She made decorated diaper cakes for baby showers. She was talented at the craft. She did not enjoy writing, and without words, social media could not find her.</p>
+          <p>I wrote for her. I created the press and the lead magnet that brought people to her door. She went from a handful of clients to hundreds, and her revenue grew with them.</p>
+        </article>
+        <article class="proof">
+          <p class="k">AI skill for local businesses</p>
+          <h3>Behind the Review</h3>
+          <p>Reviews decide more business than most owners ever see. Behind the Review asks your customers for reviews and drafts replies in your own voice, so no review sits unanswered and no customer slips away without you knowing.</p>
+        </article>
+        <article class="proof">
+          <p class="k">My own operations</p>
+          <h3>The team in the demo</h3>
+          <p>I work full time and build my business at night. The Chief of Staff structure in the demo is the same one I use to keep my own priorities, content, and follow-ups moving.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <p class="eyebrow">About Behind the Face AI</p>
+      <div class="about-grid">
+        <div>
+          <h2 id="about-h">Nearly three decades in operations. Now I put AI to work.</h2>
+          <div class="creds" style="margin-top:28px">
+            <div class="cred"><b>Business operations</b><span>How work really moves through a company</span></div>
+            <div class="cred"><b>Auditing</b><span>Finding the gaps, risks, and wasted steps</span></div>
+            <div class="cred"><b>Customer service</b><span>Keeping the client experience at the center</span></div>
+            <div class="cred"><b>Certified</b><span>AI Consultant and AI Agent Builder</span></div>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p>I work full time, and I build my business at night. I know what it is like to not have enough hours. That is why I do not sell AI as a replacement for anyone's judgment. <strong>AI handles the tasks that drain your day, and you stay in charge of the decisions.</strong></p>
+          <p>My background is nearly <strong>thirty years in business operations, customer service, auditing, and problem-solving.</strong> So I start with your business, not with software.</p>
+          <p>I am a writer first. The work I am known for is <strong>translating what a business does into words that bring clients to it.</strong> Today I also direct AI commercials, microdramas, and visual stories.</p>
+          <p>Most of my clients are <strong>entrepreneurs over 40.</strong> They know their craft. They do not need jargon. They need a clear first step.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Work with me</p>
+        <h2 id="contact-h">Let's find the problem AI should solve first in your business.</h2>
+        <p>Tell me where your time goes and what keeps slipping. If AI is right for your business, I will show you where to start. If it is not, I will tell you that too.</p>
+      </div>
+      <div class="contact-card">
+        <span class="k">Ways we can work together</span>
+        <ul>
+          <li>AI strategy and readiness assessment</li>
+          <li>Custom AI agent and Chief of Staff builds</li>
+          <li>Workflow design and automation</li>
+          <li>AI commercials and digital storytelling</li>
+          <li>Training for teams and leaders</li>
+        </ul>
+        <span class="k" style="margin-top:8px">Get in touch</span>
+        <a class="contact-link" href="https://www.behindthefaceai.com" target="_blank" rel="noopener">behindthefaceai.com ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Tamisha Presley · Behind the Face AI</span>
+    <span>Think. Align. Move.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const AGENTS = {
+    chief:    { name: "Chief of Staff", short: "Chief", ico: "🧭", sub: "Coordinator" },
+    research: { name: "Marketing Research Agent", short: "Research", ico: "🔎", sub: "Market & audience" },
+    content:  { name: "Content Creation Agent", short: "Content", ico: "✍️", sub: "Brand messaging" },
+    video:    { name: "AI Video Director", short: "Video", ico: "🎬", sub: "Commercials & story" },
+    prompt:   { name: "Prompt Facilitator", short: "Prompts", ico: "🧩", sub: "Objectives → prompts" },
+    email:    { name: "Email Triage Agent", short: "Email", ico: "📬", sub: "Inbox & follow-ups" },
+    onboard:  { name: "Client Onboarding Agent", short: "Onboarding", ico: "🤝", sub: "Intake & setup" }
+  };
+  const ORDER = ["research", "content", "video", "prompt", "email", "onboard"];
+
+  const SCENARIOS = [
+    {
+      id: "launch",
+      tag: "Growth",
+      q: "Launch a new offer in 30 days",
+      who: "Sample client · Wellness coach, solo business, 52",
+      problem: "“I want to launch a group coaching program for women in midlife, but I don't know where to start, and I'm already stretched thin.”",
+      steps: [
+        { a: "chief", ph: "Think", m: "The real constraint here is her time, not ideas. The launch has to fit around existing clients, so the plan needs to be small and reusable." },
+        { a: "chief", ph: "Align", m: "Delegating: Research to validate demand and pricing, Content and Video for launch assets, Prompts to keep everything on-voice, Onboarding to prepare for the first sign-ups." },
+        { a: "research", ph: "Move", m: "Scanned competing programs and audience conversations.", o: "• 6 similar programs: $297–$997, most 8 weeks\n• Top unmet need: 'energy and confidence', not weight loss\n• Gap: few programs led by a coach over 50" },
+        { a: "prompt", ph: "Move", m: "Turned her voice notes and the research into a reusable brand prompt for every agent.", o: "ROLE: warm, direct midlife coach\nAUDIENCE: women 45–60, busy, skeptical of hype\nAVOID: diet language, 'hustle', urgency tricks" },
+        { a: "content", ph: "Move", m: "Drafted a 3-week launch sequence.", o: "Wk 1 Story: why I started over at 50\nWk 2 Proof: 3 client wins + free mini-class\nWk 3 Invite: doors open, 12 seats" },
+        { a: "video", ph: "Move", m: "Storyboarded a 30-second launch video using her real photos.", o: "Shot 1 Morning light, coffee, journal (0–6s)\nShot 2 Group call laughter (6–18s)\nShot 3 Direct to camera: 'Your second act starts here' (18–30s)" },
+        { a: "onboard", ph: "Move", m: "Built the welcome flow so new members feel cared for from minute one.", o: "Intake form → welcome email → calendar invite → day-1 checklist" },
+        { a: "chief", ph: "Move", m: "Consolidated everything into a 30-day plan with three decisions for her to make.", check: "Needs your approval: price, start date, seat cap" }
+      ],
+      title: "A 30-day launch plan that fits a 5-hour week",
+      rec: [
+        "Position the program around energy and confidence, the gap the research found.",
+        "Price at $497 for 8 weeks with 12 seats to create real scarcity.",
+        "Run the 3-week content sequence and launch video, already drafted in her voice.",
+        "Turn on the onboarding flow before doors open, so sign-ups need no manual work."
+      ],
+      before: "An idea she'd been sitting on for months, no plan, and no time to make one.",
+      after: "A validated offer, drafted launch assets, and an onboarding flow, waiting on three decisions."
+    },
+    {
+      id: "inbox",
+      tag: "Operations",
+      q: "My inbox is running my business",
+      who: "Sample client · Boutique accounting firm, 4 staff",
+      problem: "“I spend my first two hours every day in email. Important client requests get buried under newsletters and vendor pitches.”",
+      steps: [
+        { a: "chief", ph: "Think", m: "Email is a symptom. The underlying issue is that every request, big or small, lands on the owner. The fix is triage plus routing, not a faster inbox." },
+        { a: "chief", ph: "Align", m: "Email Triage leads. Onboarding handles new-client inquiries, Content builds reusable replies, Prompts defines the sorting rules." },
+        { a: "prompt", ph: "Move", m: "Interviewed the owner and wrote clear triage rules.", o: "URGENT: client deadlines, IRS notices, payments\nDELEGATE: scheduling, document requests → staff\nBATCH: vendors, newsletters → Friday digest" },
+        { a: "email", ph: "Move", m: "Sorted the last 200 emails as a test run.", o: "Urgent: 11 · Delegate: 46 · Batch: 118 · New leads: 4\n21 replies drafted for review" },
+        { a: "content", ph: "Move", m: "Wrote 8 reply templates in the firm's tone.", o: "'Document checklist', 'Deadline reminder',\n'Rate inquiry', 'Not a fit, here's a referral'…" },
+        { a: "onboard", ph: "Move", m: "Routed the 4 new leads into a discovery-call flow.", o: "Lead → qualifying questions → booking link → prep notes for owner" },
+        { a: "chief", ph: "Move", m: "Prepared a morning brief that replaces the two-hour inbox session.", check: "Owner reviews drafts before anything is sent" }
+      ],
+      title: "From a two-hour inbox to a 15-minute morning brief",
+      rec: [
+        "Adopt the three-bucket triage rules: urgent, delegate, batch.",
+        "Route scheduling and document requests to staff automatically.",
+        "Review drafted replies in one sitting each morning instead of writing from scratch.",
+        "Send new inquiries straight into the onboarding flow so no lead waits."
+      ],
+      before: "Owner reads every email, every morning, and important requests still slip.",
+      after: "A short brief with urgent items, drafted replies to approve, and the rest handled or batched."
+    },
+    {
+      id: "onboard",
+      tag: "Client experience",
+      q: "Onboard clients without the chaos",
+      who: "Sample client · Interior design studio, 2 partners",
+      problem: "“Every new client gets a slightly different experience. We forget steps, chase the same documents twice, and it looks unprofessional.”",
+      steps: [
+        { a: "chief", ph: "Think", m: "The work is fine; the process lives in two people's heads. Writing it down once, then automating the repeatable parts, will fix consistency." },
+        { a: "chief", ph: "Align", m: "Onboarding leads. Email handles client communication, Content writes the welcome kit, Prompts turns the partners' process into instructions." },
+        { a: "prompt", ph: "Move", m: "Mapped the partners' current steps from a 20-minute voice memo.", o: "14 steps found · 5 often skipped\nMost missed: floor plans, budget range, decision-maker" },
+        { a: "onboard", ph: "Move", m: "Designed a standard intake and onboarding checklist.", o: "1 Inquiry form (style, rooms, budget)\n2 Discovery call + notes\n3 Proposal + contract\n4 Welcome kit + document upload\n5 Kickoff" },
+        { a: "content", ph: "Move", m: "Wrote a branded welcome kit.", o: "What to expect · Timeline · How we communicate · What we need from you" },
+        { a: "email", ph: "Move", m: "Set reminders that chase missing documents politely.", o: "Day 2: friendly reminder · Day 5: checklist resend · Day 7: flag to partner" },
+        { a: "chief", ph: "Move", m: "Packaged it as one repeatable workflow with a weekly status view.", check: "Partners approve the welcome kit and proposal template" }
+      ],
+      title: "A five-step onboarding every client experiences the same way",
+      rec: [
+        "Use one intake form so budget, rooms, and decision-maker are captured up front.",
+        "Send the welcome kit automatically when the contract is signed.",
+        "Let polite reminders chase documents, and alert a partner only when one stalls.",
+        "Review a weekly status view instead of tracking clients from memory."
+      ],
+      before: "Process lived in two people's heads; steps were missed and documents chased twice.",
+      after: "A documented, consistent client journey with follow-ups that run themselves."
+    },
+    {
+      id: "commercial",
+      tag: "Storytelling",
+      q: "Create a 30-second commercial",
+      who: "Sample client · Family-owned bakery, 2 locations",
+      problem: "“We're opening a second location and want a commercial for social media, but we can't afford a production crew.”",
+      steps: [
+        { a: "chief", ph: "Think", m: "The goal is foot traffic to the new location, not just a pretty video. The commercial needs a local hook and a clear call to visit." },
+        { a: "chief", ph: "Align", m: "Research finds the angle, Video Director writes and plans the shots, Prompts translates the plan for the AI video tools, Content writes captions." },
+        { a: "research", ph: "Move", m: "Reviewed local reviews and competitor posts.", o: "Most-loved: 'smells like grandma's kitchen'\nTop item: cinnamon morning buns\nCompetitors: product shots only, no story" },
+        { a: "video", ph: "Move", m: "Wrote a microdrama-style script with a three-generation story.", o: "0–8s  Grandmother's hands, flour, 1987\n8–20s Granddaughter kneads the same dough today\n20–30s New storefront, doors open: 'Same recipe. New neighborhood.'" },
+        { a: "prompt", ph: "Move", m: "Converted each shot into consistent prompts for the video model.", o: "Shot 2: warm tungsten light, 35mm, shallow depth,\nflour in the air, same hands as shot 1, slow push-in" },
+        { a: "content", ph: "Move", m: "Wrote captions and a grand-opening offer.", o: "'Three generations. One recipe. Now on Maple Street.'\nFirst 100 visitors: free morning bun" },
+        { a: "chief", ph: "Move", m: "Assembled a production plan with timeline and review points.", check: "Owners approve the script before any footage is generated" }
+      ],
+      title: "A story-driven commercial without a production crew",
+      rec: [
+        "Lead with the three-generation story, the angle customers already talk about.",
+        "Produce the 30-second spot from the storyboard and prompt pack, with owner approval at each stage.",
+        "Pair it with a free-bun offer for the first 100 visitors to make results measurable.",
+        "Cut 6-second versions for Stories and Reels from the same footage."
+      ],
+      before: "No budget for a crew, and product photos that look like every competitor's.",
+      after: "A scripted, storyboarded commercial with a local hook and an offer that drives visits."
+    }
+  ];
+
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // Network SVG
+  const svg = $("network");
+  const NS = "http://www.w3.org/2000/svg";
+  const C = 210, R = 150;
+  const pos = { chief: [C, C] };
+  ORDER.forEach((k, i) => {
+    const ang = (-90 + i * 60) * Math.PI / 180;
+    pos[k] = [C + R * Math.cos(ang), C + R * Math.sin(ang)];
+  });
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); (parent || svg).appendChild(el); return el; };
+  const edges = {}, nodes = {};
+  ORDER.forEach((k) => { edges[k] = mk("line", { class: "edge", x1: C, y1: C, x2: pos[k][0], y2: pos[k][1] }); });
+  ["chief"].concat(ORDER).forEach((k) => {
+    const g = mk("g", { class: "node" + (k === "chief" ? " chief" : ""), transform: `translate(${pos[k][0]},${pos[k][1]})` });
+    const r = k === "chief" ? 52 : 40;
+    if (k === "chief") mk("circle", { class: "pulse", r: 48 }, g);
+    mk("circle", { r }, g);
+    const t1 = mk("text", { class: "ico", y: k === "chief" ? -12 : -6 }, g); t1.textContent = AGENTS[k].ico;
+    const t2 = mk("text", { y: k === "chief" ? 12 : 14 }, g); t2.textContent = AGENTS[k].short;
+    if (k === "chief") { const t3 = mk("text", { class: "sub", y: 27 }, g); t3.textContent = "of Staff"; }
+    nodes[k] = g;
+  });
+
+  function resetNet() {
+    Object.values(edges).forEach((e) => e.classList.remove("on"));
+    Object.values(nodes).forEach((n) => n.classList.remove("on", "done"));
+  }
+  function light(agent) {
+    Object.values(edges).forEach((e) => e.classList.remove("on"));
+    Object.values(nodes).forEach((n) => n.classList.remove("on"));
+    nodes[agent].classList.add("on", "done");
+    if (agent !== "chief") { edges[agent].classList.add("on"); nodes.chief.classList.add("done"); }
+  }
+  function setPhase(ph) {
+    document.querySelectorAll(".phase").forEach((p) => p.classList.toggle("on", p.dataset.ph === ph));
+  }
+
+  // Scenario buttons
+  const scWrap = $("scenarios");
+  SCENARIOS.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "scenario"; b.id = "sc-" + s.id;
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.innerHTML = `<span class="tag">${esc(s.tag)}</span><span class="q">${esc(s.q)}</span>`;
+    b.addEventListener("click", () => select(i, true));
+    scWrap.appendChild(b);
+  });
+
+  let current = 0, timers = [];
+  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+  function logItem(step) {
+    const a = AGENTS[step.a];
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="av ${step.a === "chief" ? "chief" : ""}" aria-hidden="true">${a.ico}</span>
+      <div><div class="who">${esc(a.name)}<span class="ph">${esc(step.ph)}</span></div>
+      <p class="msg">${esc(step.m)}</p>
+      ${step.o ? `<div class="out">${esc(step.o)}</div>` : ""}
+      ${step.check ? `<span class="check">✋ ${esc(step.check)}</span>` : ""}</div>`;
+    return li;
+  }
+
+  function renderResult(s) {
+    $("result").innerHTML = `<div>
+        <p class="eyebrow">Chief of Staff · Recommendation</p>
+        <h3 style="margin-top:8px">${esc(s.title)}</h3>
+        <ul class="rec">${s.rec.map((r) => `<li><span>${esc(r)}</span></li>`).join("")}</ul>
+      </div>
+      <div class="ba">
+        <div><span class="k">Before</span><p>${esc(s.before)}</p></div>
+        <div class="after"><span class="k">After</span><p>${esc(s.after)}</p></div>
+      </div>`;
+    $("result").hidden = false;
+  }
+
+  function showAll(s) {
+    clearTimers();
+    const log = $("log"); log.innerHTML = "";
+    s.steps.forEach((st) => log.appendChild(logItem(st)));
+    resetNet();
+    s.steps.forEach((st) => { nodes[st.a].classList.add("done"); });
+    setPhase("Move");
+    renderResult(s);
+    $("run").textContent = "↻ Replay";
+  }
+
+  function run() {
+    const s = SCENARIOS[current];
+    if (reduce) { showAll(s); return; }
+    clearTimers();
+    const log = $("log"); log.innerHTML = "";
+    $("result").hidden = true;
+    resetNet();
+    $("run").textContent = "Running…";
+    s.steps.forEach((st, i) => {
+      timers.push(setTimeout(() => {
+        light(st.a); setPhase(st.ph);
+        log.appendChild(logItem(st));
+        log.scrollTop = log.scrollHeight;
+        if (i === s.steps.length - 1) {
+          timers.push(setTimeout(() => {
+            Object.values(edges).forEach((e) => e.classList.remove("on"));
+            renderResult(s);
+            $("run").textContent = "↻ Replay";
+          }, 1100));
+        }
+      }, 300 + i * 1500));
+    });
+  }
+
+  function select(i, autoRun) {
+    current = i;
+    document.querySelectorAll(".scenario").forEach((b, j) => b.setAttribute("aria-pressed", j === i ? "true" : "false"));
+    const s = SCENARIOS[i];
+    $("brief-who").textContent = s.who;
+    $("brief-problem").textContent = s.problem;
+    if (autoRun) run(); else showAll(s);
+  }
+
+  $("run").addEventListener("click", run);
+  $("skip").addEventListener("click", () => showAll(SCENARIOS[current]));
+
+  // Team roster
+  const TEAM = [
+    { k: "chief", lead: true, role: "Coordinator · the hub every request runs through",
+      desc: "Holds the big picture of the business, breaks goals into tasks, sends each task to the right specialist, and turns their work into one clear recommendation.",
+      does: ["Strategic planning and decision support", "Managing priorities and objectives", "Delegating to specialist agents", "Monitoring projects and deliverables", "Spotting operational gaps and opportunities", "Accountability and follow-through"],
+      human: "Brings every decision that affects clients, money, or commitments back to you." },
+    { k: "content", role: "Brand messaging", desc: "Builds content strategies and drafts on-brand posts, emails, and marketing materials.", in: "Goals, audience, brand voice", out: "Content calendars and ready-to-edit drafts", human: "You approve before anything is published." },
+    { k: "video", role: "Commercials & visual storytelling", desc: "Plans AI commercials and microdramas, from story and storyboard to shot list and cinematic direction.", in: "Campaign goal, brand assets, story angle", out: "Scripts, storyboards, production plans", human: "You approve the script before footage is generated." },
+    { k: "prompt", role: "Translator for every AI tool", desc: "Turns business goals and creative ideas into structured prompts that work across different AI platforms.", in: "Objectives, voice notes, requirements", out: "Reusable prompt packs and brand prompts", human: "Prompts are tested and refined with you." },
+    { k: "email", role: "Inbox & follow-ups", desc: "Sorts incoming messages, surfaces what's urgent, drafts replies, and flags follow-ups.", in: "Inbox, triage rules, reply templates", out: "Priority brief and drafted responses", human: "Drafts wait for your review. Nothing sends on its own." },
+    { k: "onboard", role: "Intake & client setup", desc: "Runs intake, needs assessments, and requirements gathering so every client starts the same polished way.", in: "Inquiry forms, discovery notes", out: "Checklists, welcome kits, project prep", human: "You approve proposals and welcome materials." },
+    { k: "research", role: "Market, competitor & audience insight", desc: "Researches markets, competitors, audiences, and trends to find opportunities worth pursuing.", in: "Questions, industry, competitors", out: "Insight briefs with sources and gaps", human: "You decide which opportunities to act on." }
+  ];
+  const tg = $("team-grid");
+  TEAM.forEach((t) => {
+    const a = AGENTS[t.k];
+    const el = document.createElement("article");
+    el.className = "agent" + (t.lead ? " lead" : "");
+    if (t.lead) {
+      el.innerHTML = `<span class="ic" aria-hidden="true">${a.ico}</span>
+        <div><h3>${esc(a.name)}</h3><p class="role" style="margin-top:4px">${esc(t.role)}</p><p class="desc" style="margin-top:12px">${esc(t.desc)}</p></div>
+        <dl><div><dt>Responsibilities</dt><dd><ul>${t.does.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></dd></div>
+        <div style="margin-top:8px"><dt>Human checkpoint</dt><dd>${esc(t.human)}</dd></div></dl>`;
+    } else {
+      el.innerHTML = `<div class="head"><span class="ic" aria-hidden="true">${a.ico}</span><div><h3>${esc(a.name)}</h3><p class="role">${esc(t.role)}</p></div></div>
+        <p class="desc">${esc(t.desc)}</p>
+        <dl><div><dt>Takes in</dt><dd>${esc(t.in)}</dd></div><div><dt>Delivers</dt><dd>${esc(t.out)}</dd></div></dl>
+        <p class="human">✋ ${esc(t.human)}</p>`;
+    }
+    tg.appendChild(el);
+  });
+
+  select(0, false);
+})();
+</script>
+
+</body>
+</html>
