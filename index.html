@@ -310,6 +310,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           </div>
           <div class="controls">
             <button class="btn btn-gold" id="run" type="button">▶ Run the agents</button>
+            <button class="btn btn-line" id="next" type="button">Next step ›</button>
             <button class="btn btn-line" id="skip" type="button">Show full result</button>
             <div class="phase-bar" aria-label="Current phase">
               <span class="phase" data-ph="Think">Think</span>
@@ -611,8 +612,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     scWrap.appendChild(b);
   });
 
-  let current = 0, timers = [];
-  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+  let current = 0, idx = 0, playing = false, timer = null;
+  const STEP_MS = 4500;
+  const stopTimer = () => { clearTimeout(timer); timer = null; };
 
   function logItem(step) {
     const a = AGENTS[step.a];
@@ -639,39 +641,45 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   }
 
   function showAll(s) {
-    clearTimers();
+    stopTimer(); playing = false; idx = s.steps.length;
     const log = $("log"); log.innerHTML = "";
     s.steps.forEach((st) => log.appendChild(logItem(st)));
     resetNet();
     s.steps.forEach((st) => { nodes[st.a].classList.add("done"); });
     setPhase("Move");
     renderResult(s);
-    $("run").textContent = "↻ Replay";
+    setRunLabel();
   }
 
-  function run() {
-    const s = SCENARIOS[current];
-    if (reduce) { showAll(s); return; }
-    clearTimers();
-    const log = $("log"); log.innerHTML = "";
-    $("result").hidden = true;
-    resetNet();
-    $("run").textContent = "Running…";
-    s.steps.forEach((st, i) => {
-      timers.push(setTimeout(() => {
-        light(st.a); setPhase(st.ph);
-        log.appendChild(logItem(st));
-        log.scrollTop = log.scrollHeight;
-        if (i === s.steps.length - 1) {
-          timers.push(setTimeout(() => {
-            Object.values(edges).forEach((e) => e.classList.remove("on"));
-            renderResult(s);
-            $("run").textContent = "↻ Replay";
-          }, 1100));
-        }
-      }, 300 + i * 1500));
-    });
+  function setRunLabel() {
+    const len = SCENARIOS[current].steps.length;
+    $("run").textContent = playing ? "⏸ Pause" : idx === 0 ? "▶ Run the agents" : idx >= len ? "↻ Replay" : "▶ Resume";
   }
+  function finish() {
+    playing = false; stopTimer();
+    Object.values(edges).forEach((e) => e.classList.remove("on"));
+    renderResult(SCENARIOS[current]);
+    setRunLabel();
+  }
+  function reset() {
+    stopTimer(); idx = 0;
+    $("log").innerHTML = "";
+    $("result").hidden = true;
+    resetNet(); setPhase("");
+  }
+  function step() {
+    const s = SCENARIOS[current];
+    const st = s.steps[idx++];
+    light(st.a); setPhase(st.ph);
+    const log = $("log");
+    log.appendChild(logItem(st));
+    log.scrollTop = log.scrollHeight;
+    stopTimer();
+    if (idx >= s.steps.length) { if (playing) timer = setTimeout(finish, 2500); else finish(); }
+    else if (playing) timer = setTimeout(step, STEP_MS);
+    setRunLabel();
+  }
+  function start() { reset(); playing = true; step(); }
 
   function select(i, autoRun) {
     current = i;
@@ -679,10 +687,20 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     const s = SCENARIOS[i];
     $("brief-who").textContent = s.who;
     $("brief-problem").textContent = s.problem;
-    if (autoRun) run(); else showAll(s);
+    if (autoRun) start(); else showAll(s);
   }
 
-  $("run").addEventListener("click", run);
+  $("run").addEventListener("click", () => {
+    const len = SCENARIOS[current].steps.length;
+    if (playing) { playing = false; stopTimer(); if (idx >= len) finish(); else setRunLabel(); }
+    else if (idx === 0 || idx >= len) start();
+    else { playing = true; step(); }
+  });
+  $("next").addEventListener("click", () => {
+    playing = false; stopTimer();
+    if (idx >= SCENARIOS[current].steps.length) reset();
+    step();
+  });
   $("skip").addEventListener("click", () => showAll(SCENARIOS[current]));
 
   // Team roster
